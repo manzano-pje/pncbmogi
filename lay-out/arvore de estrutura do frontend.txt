@@ -1,0 +1,55 @@
+pncb-mogi/
+├── public/                        # Arquivos estáticos públicos (favicon, robots.txt)
+├── src/
+│   ├── assets/                    # Imagens, logos oficiais e grafismos
+│   │   ├── images/
+│   │   └── styles/                # CSS Global e Design Tokens (BEM)
+│   │       ├── reset.css          # Reset básico do navegador
+│   │       ├── tokens.css         # Variáveis globais (:root com cores, espaçamentos, fontes)
+│   │       └── global.css         # Estilos base de tipografia e utilitários
+│   │
+│   ├── core/                      # Tudo o que é reaproveitado no site inteiro
+│   │   ├── components/            # Blocos base de layout e UI
+│   │   │   ├── Page.vue           # Envelopamento geral da página
+│   │   │   ├── Section.vue        # Padrão de seção (espaçamento vertical)
+│   │   │   ├── Container.vue      # Limite de largura e centralização
+│   │   │   ├── BaseButton.vue     # Botões padrão (ex: .btn, .btn--primary)
+│   │   │   └── FloatingWhatsApp.vue
+│   │   └── services/
+│   │       └── api.js             # [FASE 2] Configuração base do fetch/axios (URL da API, token JWT)
+│   │
+│   ├── modules/                   # Módulos separados por assunto (fácil de escalar)
+│   │   ├── home/                  # Seções institucionais da Landing Page
+│   │   │   ├── components/        # Header, Hero, QuemSomos, CtaFinal, Footer (cada um com .vue e .css)
+│   │   │   └── views/
+│   │   │       └── HomeView.vue   # Reúne todas as seções da LP
+│   │   │
+│   │   ├── demandas/              # Módulo "Mogi em Foco — Problemas e Soluções"
+│   │   │   ├── components/        # DemandaCard.vue, EsteiraStatus.vue
+│   │   │   ├── services/
+│   │   │   │   └── demandas.service.js   # Hoje: retorna array mockado | Fase 2: chama GET /demandas
+│   │   │   ├── composables/
+│   │   │   │   └── useDemandas.js # Regras de negócio (ex: regra de ocultar botão se < 4 cards)
+│   │   │   └── views/
+│   │   │       ├── DemandasSection.vue   # Usada na Landing Page (3 destaques)
+│   │   │       └── DemandasListView.vue  # [FASE 2] Página completa /demandas com filtros
+│   │   │
+│   │   ├── cultura/               # Módulo "Cultura em Movimento"
+│   │   │   ├── components/        # CulturaCard.vue
+│   │   │   ├── services/
+│   │   │   │   └── cultura.service.js    # Hoje: mock | Fase 2: chama GET /cultura
+│   │   │   └── views/
+│   │   │       └── CulturaSection.vue
+│   │   │
+│   │   └── admin/                 # [FASE 2] Pasta reservada para a Área Administrativa
+│   │       ├── components/        # AdminSidebar.vue, AdminHeader.vue
+│   │       ├── services/          # auth.service.js
+│   │       └── views/             # LoginView.vue, DemandasCrudView.vue, CulturaCrudView.vue
+│   │
+│   ├── router/
+│   │   └── index.js               # Rotas do site (hoje só "/"; na Fase 2 libera "/admin" e "/demandas")
+│   ├── App.vue                    # Componente raiz
+│   └── main.js                    # Ponto de entrada (importa CSS global, router e monta o Vue)
+├── index.html
+├── package.json
+└── vite.config.js
