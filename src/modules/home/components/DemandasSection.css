@@ -1,0 +1,372 @@
+/* ======================================================
+   Módulo: Demandas / Views | Metodologia: BEM
+   Descrição: Estilos institucionais da seção "Mogi em Foco –
+   Problemas e Soluções", cards de demandas e modal completo.
+====================================================== */
+
+.demandas {
+  background-color: #f8f6f2;
+  color: var(--color-navy-950);
+}
+
+/* ======================================================
+   CABEÇALHO DA SEÇÃO
+   Tipografia institucional centralizada com eyebrow dourado.
+====================================================== */
+.demandas__header {
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+  margin-bottom: 2rem;
+}
+
+.demandas__eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-accent);
+  margin-bottom: 0.75rem;
+}
+
+.demandas__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--color-navy-950);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.demandas__subtitle {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: rgba(11, 31, 58, 0.78);
+  line-height: 1.6;
+}
+
+/* ======================================================
+   LEGENDA / ESTEIRA DE STATUS
+   Régua horizontal com cores suaves para as 4 etapas.
+====================================================== */
+.demandas__timeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.demandas__stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--color-white);
+  border: 1px solid rgba(11, 31, 58, 0.08);
+}
+
+.demandas__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.demandas__dot--identificado {
+  background-color: #dc2626;
+}
+
+.demandas__dot--em-estudo {
+  background-color: #eab308;
+}
+
+.demandas__dot--protocolado {
+  background-color: #ea580c;
+}
+
+.demandas__dot--resolvido {
+  background-color: #16a34a;
+}
+
+.demandas__stage-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.demandas__stage-label--identificado {
+  color: #b91c1c;
+}
+
+.demandas__stage-label--em-estudo {
+  color: #854d0e;
+}
+
+.demandas__stage-label--protocolado {
+  color: #c2410c;
+}
+
+.demandas__stage-label--resolvido {
+  color: #15803d;
+}
+
+.demandas__arrow {
+  color: rgba(11, 31, 58, 0.35);
+  flex-shrink: 0;
+}
+
+/* ======================================================
+   GRADE DE CARDS
+   Desktop: 3 colunas | Tablet: 2 colunas | Mobile: 1 coluna.
+====================================================== */
+.demandas__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.demanda-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.5rem;
+  background-color: var(--color-white);
+  border: 1px solid rgba(11, 31, 58, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(11, 31, 58, 0.04);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.demanda-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-gold-accent);
+  box-shadow: 0 10px 24px rgba(11, 31, 58, 0.07);
+}
+
+.demanda-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.demanda-card__title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-navy-950);
+  line-height: 1.35;
+}
+
+.demanda-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.demanda-card__badge--identificado {
+  background-color: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+}
+
+.demanda-card__badge--em-estudo {
+  background-color: rgba(234, 179, 8, 0.18);
+  color: #854d0e;
+}
+
+.demanda-card__badge--protocolado {
+  background-color: rgba(234, 88, 12, 0.14);
+  color: #c2410c;
+}
+
+.demanda-card__badge--resolvido {
+  background-color: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.demanda-card__badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.demanda-card__badge-dot--identificado {
+  background-color: #dc2626;
+}
+
+.demanda-card__badge-dot--em-estudo {
+  background-color: #eab308;
+}
+
+.demanda-card__badge-dot--protocolado {
+  background-color: #ea580c;
+}
+
+.demanda-card__badge-dot--resolvido {
+  background-color: #16a34a;
+}
+
+.demanda-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: rgba(11, 31, 58, 0.68);
+}
+
+.demanda-card__category {
+  font-weight: 600;
+  color: var(--color-navy-950);
+}
+
+.demanda-card__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.demanda-card__description {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(11, 31, 58, 0.8);
+}
+
+/* ======================================================
+   RODAPÉ DA SEÇÃO
+====================================================== */
+.demandas__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+.demandas__note {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: rgba(11, 31, 58, 0.6);
+  text-align: center;
+}
+
+/* ======================================================
+   MODAL DE TODAS AS DEMANDAS
+   Sem clique no backdrop para fechar: apenas botão Fechar ou ESC.
+====================================================== */
+.demandas-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: rgba(6, 21, 41, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.demandas-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1040px;
+  max-height: 88vh;
+  background-color: #f8f6f2;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(6, 21, 41, 0.3);
+}
+
+.demandas-modal__header {
+  padding: 1.75rem 2rem 1.25rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(11, 31, 58, 0.08);
+  background-color: var(--color-white);
+}
+
+.demandas-modal__eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-accent);
+  margin-bottom: 0.35rem;
+}
+
+.demandas-modal__title {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--color-navy-950);
+}
+
+.demandas-modal__body {
+  padding: 1.75rem 2rem;
+  overflow-y: auto;
+}
+
+.demandas-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.demandas-modal__footer {
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 2rem;
+  border-top: 1px solid rgba(11, 31, 58, 0.08);
+  background-color: var(--color-white);
+}
+
+/* ======================================================
+   RESPONSIVIDADE
+====================================================== */
+@media (max-width: 1024px) {
+  .demandas__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .demandas-modal__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .demandas-modal__header,
+  .demandas-modal__body,
+  .demandas-modal__footer {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .demandas__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .demandas__arrow {
+    display: none;
+  }
+}

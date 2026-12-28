@@ -10,14 +10,14 @@ mantido sem alterações visuais neste lote.
 
     <HeroSection />
     <QuemSomosSection />
+    <DemandasSection />
 
-    <!--<DemandasSection />
-    <CulturaSection />
-    <ContactSection />
+    <!-- <CulturaSection /> -->
+    <!-- <ContactSection /> -->
 
-    <template #footer>
+    <!-- <template #footer>
       <AppFooter />
-    </template> -->
+    </template>  -->
   </Page>
 
   <FloatingWhatsApp />
@@ -40,7 +40,7 @@ import FloatingWhatsApp from '@/core/components/FloatingWhatsApp.vue'
 */
 import HeroSection from '@/modules/home/components/HeroSection.vue'
 import QuemSomosSection from '@/modules/home/components/QuemSomosSection.vue'
-// import DemandasSection from '@/modules/demandas/views/DemandasSection.vue'
+import DemandasSection from '@/modules/home/components/DemandasSection.vue'
 // import CulturaSection from '@/modules/cultura/views/CulturaSection.vue'
 // import ContactSection from '@/modules/home/components/ContactSection.vue'
 </script>
