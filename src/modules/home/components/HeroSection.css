@@ -1,94 +1,72 @@
-/* 
-=================================================================================== 
-
-  Módulo: Home / Components
-  Descrição: Estilos em BEM para a seção Hero (50% conteúdo / 50% imagem sem margens).
-  Nota: Utiliza os tokens globais com fallbacks seguros.
-
-=================================================================================== 
-*/
+/* ======================================================
+   Módulo: Home / Components | Metodologia: BEM
+   Descrição: Estilos da seção Hero utilizando os design tokens
+   oficiais definidos em tokens.css.
+====================================================== */
 
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* Proporção ajustável (ex.: 45% 55%, 50% 50%, 60% 40%) */
+  grid-template-columns: 45% 55%;
   align-items: stretch;
   width: 100%;
   min-height: clamp(500px, 72vh, 680px);
-  background-color: var(--color-navy-950, #061529);
-  border-bottom: 1px solid var(--color-gold-accent, rgba(212, 175, 55, 0.45));
+  background-color: var(--color-navy-950);
+  /* Fio separador de seção na base da Hero */
+  border-bottom: 1px solid var(--color-gold-500);
   overflow: hidden;
 }
 
-/* Lado Esquerdo: Conteúdo */
+/* ======================================================
+   CONTEÚDO (LADO ESQUERDO)
+   Container controla o respiro lateral; wrapper centraliza verticalmente.
+====================================================== */
 .hero__content-wrapper {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3rem);
+  padding-block: var(--space-8, 4rem);
   z-index: 2;
 }
 
 .hero__content {
-  width: 100%;
-  max-width: 580px;
+  max-width: 560px;
 }
 
 .hero__title {
-  margin: 0 0 1.25rem;
-  font-size: clamp(2.125rem, 4.2vw, 3.5rem);
-  font-weight: 700;
+  margin-bottom: var(--space-5);
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4vw, 3.35rem);
+  font-weight: var(--weight-bold);
   line-height: 1.12;
   letter-spacing: -0.02em;
-  color: var(--color-white, #ffffff);
+  color: var(--color-white);
 }
 
 .hero__subtitle {
-  margin: 0 0 2.25rem;
+  margin-bottom: var(--space-6);
   max-width: 52ch;
-  font-size: clamp(1rem, 1.4vw, 1.1875rem);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular, 400);
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.84);
+  color: var(--color-text-on-dark-muted);
 }
 
-/* CTA Único: Quero Participar (Verde-esmeralda fechado) */
+/* ======================================================
+   AÇÕES (CTA)
+   O visual do botão é herdado integralmente do BaseButton global.
+====================================================== */
 .hero__actions {
   display: flex;
   align-items: center;
 }
 
-.hero__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0.875rem 2rem;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-white, #ffffff);
-  text-decoration: none;
-  background-color: var(--color-emerald-600, #0d733b);
-  border: 1px solid transparent;
-  border-radius: 6px;
-  transition:
-    background-color 0.2s ease,
-    transform 0.15s ease,
-    box-shadow 0.2s ease;
-}
-
-.hero__cta:hover,
-.hero__cta:focus-visible {
-  background-color: var(--color-emerald-700, #09582c);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(13, 115, 59, 0.28);
-}
-
-.hero__cta:active {
-  transform: translateY(0);
-}
-
-/* Lado Direito: Imagem encostada na borda, sem margens */
+/* ======================================================
+   IMAGEM (LADO DIREITO)
+   Sem margens, encostada na borda direita e priorizando o foco
+   no lado direito do mosaico (object-position: right center).
+====================================================== */
 .hero__media {
   position: relative;
   width: 100%;
@@ -103,32 +81,34 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: right center;
 }
 
-/* Fade suave na borda esquerda da imagem para fundir com o fundo da Hero */
+/* Degradê lateral para fundir a imagem ao fundo escuro sem corte seco */
 .hero__media-fade {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
     to right,
-    var(--color-navy-950, #061529) 0%,
+    var(--color-navy-950) 0%,
     rgba(6, 21, 41, 0.55) 18%,
-    rgba(6, 21, 41, 0) 48%
+    rgba(6, 21, 41, 0) 46%
   );
 }
 
-/* Responsividade (Tablet e Mobile) */
-@media (max-width: 960px) {
+/* ======================================================
+   RESPONSIVIDADE
+   Empilha conteúdo e imagem abaixo de 900px (mesmo breakpoint do Header).
+====================================================== */
+@media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
     min-height: auto;
   }
 
   .hero__content-wrapper {
-    justify-content: flex-start;
-    padding: 3.5rem 1.5rem 2.5rem;
+    padding-block: var(--space-6) var(--space-5);
   }
 
   .hero__content {
@@ -140,11 +120,10 @@
     max-height: 420px;
   }
 
-  /* No mobile, o fade vem do topo para integrar com o bloco de texto acima */
   .hero__media-fade {
     background: linear-gradient(
       to bottom,
-      var(--color-navy-950, #061529) 0%,
+      var(--color-navy-950) 0%,
       rgba(6, 21, 41, 0.45) 20%,
       rgba(6, 21, 41, 0) 55%
     );

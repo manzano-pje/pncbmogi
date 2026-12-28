@@ -56,7 +56,7 @@ global com borda dourada. #
             <BaseButton
               as="a"
               href="#contato"
-              variant="outline-light"
+              variant="primary"
               size="sm"
               class="header__cta"
               @click="fecharMenu"

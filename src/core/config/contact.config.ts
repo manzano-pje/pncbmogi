@@ -1,43 +1,63 @@
-/**
- * Módulo: Core / Config
- * Descrição: Centraliza os dados de contato do diretório para facilitar
- * alterações futuras sem precisar editar componentes visuais.
- * Nota: Atualizar com o número oficial definitivo antes da publicação.
- */
+/*
+==========================================================================
 
+ Módulo: Core / Config
+ Descrição: Centraliza canais de contato oficiais usados pela interface.
+ Nota: Preencher os dados somente após validação pelo diretório.
+
+==========================================================================
+*/
+
+/* 
+======================================================
+   CONTRATOS DE CONTATO
+====================================================== 
+*/
 export interface ContactConfig {
   whatsapp: {
-    number: string
+    number: string | null
     defaultMessage: string
     label: string
   }
   social: {
-    email: string
-    instagramUrl: string
-    nationalSiteUrl: string
+    email: string | null
+    instagramUrl: string | null
+    nationalSiteUrl: string | null
   }
 }
 
+/* 
+======================================================
+   CONFIGURAÇÃO PROVISÓRIA
+   Valores nulos mantêm canais não confirmados fora da interface.
+====================================================== 
+*/
 export const CONTACT_CONFIG: ContactConfig = {
   whatsapp: {
-    // Formato internacional sem símbolos: DDI (55) + DDD (11) + número
-    number: '5511999999999',
-    defaultMessage: 'Olá! Vim pelo site do PMCB Mogi das Cruzes e gostaria de participar.',
+    // TODO: preencher com o número oficial, apenas dígitos, antes da publicação.
+    number: null,
+    defaultMessage: 'Olá! Vim pelo site do PNCB Mogi das Cruzes e gostaria de participar.',
     label: 'Fale Conosco',
   },
   social: {
-    email: 'contato@pmcbmogidascruzes.com.br',
-    instagramUrl: 'https://instagram.com/',
-    nationalSiteUrl: 'https://pmcbnacional.com.br/',
+    // TODO: preencher somente após validar os canais oficiais.
+    email: null,
+    instagramUrl: null,
+    nationalSiteUrl: null,
   },
 }
 
-/**
- * Monta a URL oficial da API do WhatsApp com mensagem pré-codificada.
- */
+/* 
+======================================================
+   CONSTRUÇÃO DA URL DE WHATSAPP
+====================================================== 
+*/
 export function buildWhatsAppUrl(
   customMessage: string = CONTACT_CONFIG.whatsapp.defaultMessage,
-): string {
+): string | null {
+  const { number } = CONTACT_CONFIG.whatsapp
+  if (!number) return null
+
   const encodedText = encodeURIComponent(customMessage)
-  return `https://wa.me/${CONTACT_CONFIG.whatsapp.number}?text=${encodedText}`
+  return `https://wa.me/${number}?text=${encodedText}`
 }

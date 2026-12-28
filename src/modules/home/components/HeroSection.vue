@@ -1,29 +1,39 @@
-/* =================================================================================== Módulo: Home/
-Components Descrição: Seção Hero (primeira dobra) da Landing Page do PNCB Mogi das Cruzes. Nota: A
-imagem /hero.webp é servida diretamente da pasta public/ sem importação.
-=================================================================================== */
+/*
+==========================================================================
+
+ Módulo: Home / Components
+ Descrição: Seção principal (hero) da landing page do PNCB Mogi das Cruzes.
+ Nota: Reutiliza Container e BaseButton; a imagem fica em public/hero.webp.
+
+==========================================================================
+*/
+
 <template>
   <section id="inicio" class="hero" aria-labelledby="hero-title">
-    <!-- Lado Esquerdo: Conteúdo (Título, Subtítulo e CTA) -->
+    <!-- Lado Esquerdo: Conteúdo institucional alinhado à grade global -->
     <div class="hero__content-wrapper">
-      <div class="hero__content">
-        <h1 id="hero-title" class="hero__title">Um novo olhar para Mogi das Cruzes</h1>
+      <Container>
+        <div class="hero__content">
+          <h1 id="hero-title" class="hero__title">Um novo olhar para Mogi das Cruzes</h1>
 
-        <p class="hero__subtitle">
-          Construindo propostas reais, ouvindo as comunidades e valorizando nossa identidade
-          cultural. Juntos por uma Mogi mais forte, transparente e participativa.
-        </p>
+          <p class="hero__subtitle">
+            Transparência, escuta ativa e propostas reais para os bairros e para a cultura da nossa
+            cidade. Conheça o diretório municipal do Partido Nacional Cultural do Brasil.
+          </p>
 
-        <div class="hero__actions">
-          <a href="#contato" class="hero__cta"> Quero Participar </a>
+          <div class="hero__actions">
+            <BaseButton as="a" href="#contato" variant="primary" size="lg" class="hero__cta">
+              Quero Participar
+            </BaseButton>
+          </div>
         </div>
-      </div>
+      </Container>
     </div>
 
-    <!-- Lado Direito: Imagem ocupando ~50% da tela, sem margens, com fade -->
+    <!-- Lado Direito: Mosaico /hero.webp sem margens com fade lateral -->
     <div class="hero__media">
       <img
-        src="../../../../public/hero.webp"
+        src="/hero.webp"
         alt="Mosaico com marcos de Mogi das Cruzes: Theatro Vasques, Pico do Urubu e Igreja de Nossa Senhora da Piedade em Quatinga"
         class="hero__image"
       />
@@ -33,9 +43,8 @@ imagem /hero.webp é servida diretamente da pasta public/ sem importação.
 </template>
 
 <script setup lang="ts">
-// Seção puramente institucional na Fase 1.
-// Caso o CTA ou os textos passem a vir de CMS/API na Fase 2,
-// eles podem ser recebidos via props ou composable aqui.
+import Container from '@/core/components/Container.vue'
+import BaseButton from '@/core/components/BaseButton.vue'
 </script>
 
-<style src="./HeroSection.css"></style>
+<style scoped src="./HeroSection.css"></style>
