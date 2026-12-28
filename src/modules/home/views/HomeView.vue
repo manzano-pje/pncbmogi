@@ -9,8 +9,9 @@ mantido sem alterações visuais neste lote.
     </template>
 
     <HeroSection />
-    <!-- <AboutSection />
-    <DemandasSection />
+    <QuemSomosSection />
+
+    <!--<DemandasSection />
     <CulturaSection />
     <ContactSection />
 
@@ -37,8 +38,8 @@ import FloatingWhatsApp from '@/core/components/FloatingWhatsApp.vue'
    SEÇÕES DA LANDING PAGE
 ====================================================== 
 */
-import HeroSection from '../components/HeroSection.vue'
-// import AboutSection from '@/modules/home/components/AboutSection.vue'
+import HeroSection from '@/modules/home/components/HeroSection.vue'
+import QuemSomosSection from '@/modules/home/components/QuemSomosSection.vue'
 // import DemandasSection from '@/modules/demandas/views/DemandasSection.vue'
 // import CulturaSection from '@/modules/cultura/views/CulturaSection.vue'
 // import ContactSection from '@/modules/home/components/ContactSection.vue'
