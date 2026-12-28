@@ -1,0 +1,92 @@
+/* ======================================================
+   Módulo: Core / Components | Metodologia: BEM
+   Descrição: Estilos base e variantes do componente BaseButton.
+====================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ======================================================
+   TAMANHOS
+====================================================== */
+.btn--sm {
+  padding: 0.625rem 1rem;
+  font-size: var(--text-sm);
+}
+
+.btn--md {
+  padding: 0.8125rem 1.5rem;
+  font-size: var(--text-sm);
+}
+
+.btn--lg {
+  padding: 1rem 2rem;
+  font-size: var(--text-base);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ======================================================
+   VARIANTES
+   Primary: verde-esmeralda fechado para CTAs principais (Hero/WhatsApp).
+   Outline-light: borda clara para fundos escuros (Header/Hero).
+   Secondary: fundo neutro com borda sutil para cards ("Acompanhar Pauta").
+====================================================== */
+.btn--primary {
+  background-color: var(--color-emerald-600);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--color-emerald-700);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--outline-light {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn--outline-light:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-white);
+}
+
+.btn--secondary {
+  background-color: var(--color-surface-light);
+  color: var(--color-navy-900);
+  border-color: var(--color-border-strong);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-navy-900);
+}
