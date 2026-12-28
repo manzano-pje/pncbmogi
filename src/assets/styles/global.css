@@ -1,0 +1,50 @@
+/* ======================================================
+   Módulo: Core / Styles | Metodologia: Global Base
+   Descrição: Estilos tipográficos base e utilitários essenciais
+   utilizados em toda a aplicação.
+====================================================== */
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-light);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  color: var(--color-navy-900);
+}
+
+p {
+  color: var(--color-text-secondary);
+}
+
+/* ======================================================
+   FOCO E ACESSIBILIDADE
+   Destaque visível apenas na navegação por teclado.
+====================================================== */
+:focus-visible {
+  outline: 2px solid var(--color-emerald-600);
+  outline-offset: 2px;
+}
+
+/* ======================================================
+   UTILITÁRIOS
+====================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
