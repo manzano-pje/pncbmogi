@@ -1,12 +1,14 @@
 /* ======================================================
-   Módulo: Demandas / Views | Metodologia: BEM
+   Módulo: Home / Components | Metodologia: BEM
    Descrição: Estilos institucionais da seção "Mogi em Foco –
-   Problemas e Soluções", cards de demandas e modal completo.
+   Problemas e Soluções", cards de demandas e modal completo
+   utilizando os design tokens globais de tokens.css.
 ====================================================== */
 
 .demandas {
-  background-color: #f8f6f2;
+  background-color: var(--color-surface-soft);
   color: var(--color-navy-950);
+  margin-top: var(--space-6);
 }
 
 /* ======================================================
@@ -17,33 +19,33 @@
   text-align: center;
   max-width: 720px;
   margin-inline: auto;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-8);
 }
 
 .demandas__eyebrow {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-gold-accent);
-  margin-bottom: 0.75rem;
+  color: var(--color-gold-500);
+  margin-bottom: var(--space-3);
 }
 
 .demandas__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3vw, 2.5rem);
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 3vw, 2.5rem);
+  font-weight: var(--weight-bold);
   color: var(--color-navy-950);
   line-height: 1.2;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
 .demandas__subtitle {
   font-family: var(--font-sans);
-  font-size: 1rem;
-  color: rgba(11, 31, 58, 0.78);
+  font-size: var(--text-base);
+  color: var(--color-navy-950);
   line-height: 1.6;
 }
 
@@ -56,18 +58,22 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem 1rem;
-  margin-bottom: 2.5rem;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-10);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-6);
+  background-color: var(--color-gold-soft);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
 }
 
 .demandas__stage {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  background-color: var(--color-white);
-  border: 1px solid rgba(11, 31, 58, 0.08);
+  gap: var(--space-2);
 }
 
 .demandas__dot {
@@ -95,8 +101,8 @@
 
 .demandas__stage-label {
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold, 600);
 }
 
 .demandas__stage-label--identificado {
@@ -116,7 +122,7 @@
 }
 
 .demandas__arrow {
-  color: rgba(11, 31, 58, 0.35);
+  color: var(--color-navy-800);
   flex-shrink: 0;
 }
 
@@ -127,41 +133,40 @@
 .demandas__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: var(--space-6);
 }
 
 .demanda-card {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
-  padding: 1.5rem;
+  gap: var(--space-3);
+  padding: var(--space-6);
   background-color: var(--color-white);
-  border: 1px solid rgba(11, 31, 58, 0.1);
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(11, 31, 58, 0.04);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md, 12px);
+  box-shadow: var(--shadow-md);
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .demanda-card:hover {
   transform: translateY(-2px);
-  border-color: var(--color-gold-accent);
-  box-shadow: 0 10px 24px rgba(11, 31, 58, 0.07);
+  border-color: var(--color-gold-500);
 }
 
 .demanda-card__top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .demanda-card__title {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
   color: var(--color-navy-950);
   line-height: 1.35;
 }
@@ -169,12 +174,12 @@
 .demanda-card__badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  padding: 0.25rem 0.625rem;
-  border-radius: 999px;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -227,26 +232,26 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
+  gap: var(--space-2) var(--space-4);
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: var(--text-xs);
   color: rgba(11, 31, 58, 0.68);
 }
 
 .demanda-card__category {
-  font-weight: 600;
+  font-weight: var(--weight-semibold, 600);
   color: var(--color-navy-950);
 }
 
 .demanda-card__location {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--space-1);
 }
 
 .demanda-card__description {
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: var(--text-sm);
   line-height: 1.6;
   color: rgba(11, 31, 58, 0.8);
 }
@@ -257,12 +262,12 @@
 .demandas__footer {
   display: flex;
   justify-content: center;
-  margin-top: 2.5rem;
+  margin-top: var(--space-6);
 }
 
 .demandas__note {
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: rgba(11, 31, 58, 0.6);
   text-align: center;
 }
@@ -274,12 +279,12 @@
 .demandas-modal__backdrop {
   position: fixed;
   inset: 0;
-  z-index: 2000;
+  z-index: var(--z-modal, 2000);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
-  background-color: rgba(6, 21, 41, 0.68);
+  padding: var(--space-6);
+  background-color: var(--color-surface-soft);
   backdrop-filter: blur(4px);
 }
 
@@ -289,55 +294,51 @@
   width: 100%;
   max-width: 1040px;
   max-height: 88vh;
-  background-color: #f8f6f2;
-  border: 1px solid rgba(197, 160, 89, 0.45);
-  border-radius: 16px;
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-gold-500);
+  border-radius: var(--radius-lg, 16px);
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(6, 21, 41, 0.3);
+  box-shadow: var(--shadow-md);
 }
 
 .demandas-modal__header {
-  padding: 1.75rem 2rem 1.25rem;
+  padding: var(--space-6) var(--space-8) var(--space-5);
   text-align: center;
-  border-bottom: 1px solid rgba(11, 31, 58, 0.08);
-  background-color: var(--color-white);
 }
 
 .demandas-modal__eyebrow {
   display: inline-block;
   font-family: var(--font-sans);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-gold-accent);
-  margin-bottom: 0.35rem;
+  color: var(--color-gold-500);
+  margin-bottom: var(--space-1);
 }
 
 .demandas-modal__title {
   font-family: var(--font-display);
-  font-size: 1.625rem;
-  font-weight: 700;
+  font-size: clamp(1.375rem, 2.5vw, 1.625rem);
+  font-weight: var(--weight-bold);
   color: var(--color-navy-950);
 }
 
 .demandas-modal__body {
-  padding: 1.75rem 2rem;
+  padding: 0 var(--space-8);
   overflow-y: auto;
 }
 
 .demandas-modal__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: var(--space-5);
 }
 
 .demandas-modal__footer {
   display: flex;
   justify-content: center;
-  padding: 1.25rem 2rem;
-  border-top: 1px solid rgba(11, 31, 58, 0.08);
-  background-color: var(--color-white);
+  padding: var(--space-5) var(--space-8);
 }
 
 /* ======================================================
@@ -357,7 +358,7 @@
   .demandas-modal__header,
   .demandas-modal__body,
   .demandas-modal__footer {
-    padding-inline: 1.25rem;
+    padding-inline: var(--space-5);
   }
 }
 

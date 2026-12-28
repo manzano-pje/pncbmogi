@@ -82,7 +82,7 @@
         <BaseButton
           v-if="temMaisCards"
           type="button"
-          variant="outline-dark"
+          variant="primary"
           size="md"
           @click="abrirModal"
         >
