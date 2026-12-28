@@ -8,11 +8,12 @@ cada componente é gerado. #
   <Page>
     <template #header>
       <AppHeader />
+      <HeroSection />
     </template>
 
     <!--
       Seções futuras da Landing Page (descomentar conforme forem criadas):
-      <HeroSection />
+      
       <QuemSomosSection />
       <DemandasSection />
       <CulturaSection />
@@ -40,7 +41,7 @@ import FloatingWhatsApp from '@/core/components/FloatingWhatsApp.vue'
    Componentes institucionais exclusivos da LP.
 ====================================================== */
 import AppHeader from '@/core/components/AppHeader.vue'
-// import HeroSection from '../components/HeroSection.vue';
+import HeroSection from '../components/HeroSection.vue'
 // import QuemSomosSection from '../components/QuemSomosSection.vue';
 // import CtaFinalSection from '../components/CtaFinalSection.vue';
 // import AppFooter from '../components/AppFooter.vue';
