@@ -1,5 +1,15 @@
+/*
+==========================================================================
+
+ Módulo: Core / Components
+ Descrição: Atalho flutuante para contato via WhatsApp.
+ Nota: Não é renderizado enquanto o número oficial não estiver configurado.
+
+==========================================================================
+*/
 <template>
   <a
+    v-if="whatsappUrl"
     :href="whatsappUrl"
     target="_blank"
     rel="noopener noreferrer"
@@ -20,12 +30,11 @@
 import { computed } from 'vue'
 import { CONTACT_CONFIG, buildWhatsAppUrl } from '@/core/config/contact.config'
 
-/**
- * Módulo: Core / Components
- * Descrição: Botão flutuante de contato via WhatsApp alimentado pelo arquivo
- * centralizado contact.config.ts.
- */
-
+/* 
+======================================================
+   PROPRIEDADES E URL DE CONTATO
+====================================================== 
+*/
 interface FloatingWhatsAppProps {
   message?: string
   label?: string

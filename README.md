@@ -1,93 +1,50 @@
 # PNCB — Diretório Municipal de Mogi das Cruzes
 
-Site institucional e plataforma evolutiva do **Partido Nacional Cultural do Brasil (PNCB)** em Mogi das Cruzes (SP). O projeto nasce focado em presença digital _premium_, transparência no acompanhamento de pautas locais e valorização da cultura mogiana.
+Site institucional do **Partido Nacional Cultural do Brasil (PNCB)** em Mogi das Cruzes (SP). A página está organizada para apresentar o diretório, demandas locais, iniciativas culturais e canais de contato.
 
----
+## Roadmap de Evolução
 
-## 🎯 Roadmap de Evolução
+- **Fase 1 — Landing page institucional:** estrutura para apresentação do diretório, _Mogi em Foco_, _Cultura em Movimento_ e contato. Textos, demandas, eventos e canais oficiais ficam em preparação até validação. O botão flutuante do WhatsApp não aparece enquanto não houver um número oficial configurado.
+- **Fase 2 — Painel Administrativo:** integração com backend Java e PostgreSQL, autenticação e CRUD para gestão de demandas, protocolos e agenda cultural.
+- **Fase 3 — Participação Popular e Filiação:** formulários públicos, fila de moderação, captação de voluntários/filiados e adequação à LGPD.
 
-O projeto está estruturado em 3 fases independentes para permitir crescimento sem reescrever o frontend:
+## Tecnologias e padrões
 
-- **Fase 1 (Atual) — Landing Page Institucional:** Apresentação do diretório, seção _Mogi em Foco — Problemas e Soluções_ (com esteira visual de status), _Cultura em Movimento_ e canais de contato direto via WhatsApp.
-- **Fase 2 — Painel Administrativo:** Integração com backend (Java + PostgreSQL) com autenticação e CRUD para gestão de demandas, atualização de status, anexos de protocolos e agenda cultural.
-- **Fase 3 — Participação Popular e Filiação:** Formulários públicos para envio de relatos com fila de moderação, captação de voluntários/filiados e adequação à LGPD.
+- **Frontend:** Vue 3 (Composition API) + Vite + TypeScript.
+- **Estilização:** HTML e CSS com metodologia BEM e design tokens globais.
+- **Arquitetura:** organização por funcionalidade; componentes compartilhados em `core/` e seções específicas em `modules/`.
+- **Layout:** `Page` → `Section` → `Container`, com exceções apenas quando o layout específico exigir.
+- **Hospedagem prevista:** Vercel.
 
----
-
-## 🛠️ Tecnologias e Padrões Arquiteturais
-
-- **Frontend:** Vue 3 (Composition API) + Vite
-- **Linguagem:** JavaScript
-- **Estilização:** HTML + CSS puro com metodologia **BEM** (`.bloco__elemento--modificador`) e Design Tokens globais via variáveis CSS (`tokens.css`)
-- **Arquitetura:** Modular por funcionalidade (_Feature-Based_) com camada de serviços isolada (`*.service.js`) para facilitar a troca de mocks pela API real na Fase 2
-- **Hierarquia de layout:** `Page` → `Section` → `Container`
-- **Hospedagem (Fase 1):** Vercel
-
----
-
-## 📁 Estrutura de Pastas
+## Estrutura atual
 
 ```text
-pncb-mogi/
-├── public/                        # Arquivos estáticos públicos (favicon, robots.txt)
-├── src/
-│   ├── assets/                    # Imagens, logos oficiais e grafismos
-│   │   ├── images/
-│   │   └── styles/                # CSS Global e Design Tokens
-│   │       ├── reset.css
-│   │       ├── tokens.css         # Variáveis globais (:root com cores, espaçamentos, fontes)
-│   │       └── global.css
-│   │
-│   ├── core/                      # Componentes e serviços globais
-│   │   ├── components/            # Page, Section, Container, BaseButton, FloatingWhatsApp
-│   │   └── services/
-│   │       └── api.js             # [FASE 2] Configuração base da API (URL, token JWT)
-│   │
-│   ├── modules/                   # Módulos separados por domínio
-│   │   ├── home/                  # Seções institucionais (Header, Hero, Quem Somos, Footer)
-│   │   ├── demandas/              # "Mogi em Foco — Problemas e Soluções"
-│   │   │   ├── components/        # DemandaCard, EsteiraStatus
-│   │   │   ├── services/          # demandas.service.js (mock hoje / API na Fase 2)
-│   │   │   ├── composables/       # useDemandas.js (regras de negócio e filtros)
-│   │   │   └── views/             # DemandasSection e futura DemandasListView
-│   │   ├── cultura/               # "Cultura em Movimento" (cards e futura agenda)
-│   │   └── admin/                 # [FASE 2] Painel Administrativo
-│   │
-│   ├── router/
-│   │   └── index.js               # Rotas da aplicação
-│   ├── App.vue
-│   └── main.js
-├── index.html
-├── package.json
-└── vite.config.js
+src/
+├── assets/styles/                 # Reset, tokens e estilos globais
+├── core/
+│   ├── components/                # Page, Section, Container, BaseButton e contatos
+│   └── config/
+│       └── contact.config.ts      # Canais oficiais (preencher após validação)
+├── modules/
+│   ├── home/
+│   │   ├── components/            # Cabeçalho, hero, apresentação, contato e rodapé
+│   │   └── views/                 # HomeView
+│   ├── demandas/views/            # Seção Mogi em Foco
+│   └── cultura/views/             # Seção Cultura em Movimento
+├── App.vue
+└── main.ts
 ```
 
----
+As seções de demandas e cultura exibem estados de conteúdo em preparação. Não há mocks de registros nem integração com API até que os dados e contratos sejam definidos; serviços e composables devem ser criados quando houver dados ou regras de negócio que os justifiquem.
 
-## 📋 Esteira de Status (Mogi em Foco)
+## Esteira planejada de status
 
-As demandas da região seguem um fluxo público de acompanhamento:
-
-- 🔴 **Identificado:** Mapeado junto aos moradores de Mogi das Cruzes.
-- 🟡 **Em Estudo:** Levantamento técnico e escuta ativa no bairro.
-- 🟠 **Protocolado:** Ofício enviado à Câmara Municipal ou Prefeitura.
-- 🟢 **Resolvido:** Ação concluída e validada pela comunidade.
-
----
-
-## 🚀 Como executar localmente
+Quando houver demandas validadas, os status públicos previstos são:
 
 ```bash
-# Instalar as dependências
 npm install
-
-# Iniciar o servidor de desenvolvimento
 npm run dev
-
-# Gerar o build de produção
 npm run build
 ```
 
----
-
-\*Diretório Municipal de Mogi das Cruzes — [Partido Nacional Cultural do Brasil (PNCB)](https://pmcbmogi.org.br/)
+Diretório Municipal de Mogi das Cruzes — [Partido Nacional Cultural do Brasil (PNCB)](https://pncbmogi.org.br/).
