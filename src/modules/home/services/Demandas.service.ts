@@ -8,7 +8,7 @@
 ##########################################################################
 */
 
-import type { DemandaDTO, EtapaStatusMeta } from '../types/demandas.types'
+import type { DemandaDTO, EtapaStatusMeta } from '../types/Demandas.types'
 
 /* ======================================================
    ESTEIRA DE STATUS

@@ -9,8 +9,8 @@
 */
 
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { ETAPAS_STATUS, listarDemandas } from '../services/demandas.service'
-import type { DemandaDTO, DemandaStatus } from '../types/demandas.types'
+import { ETAPAS_STATUS, listarDemandas } from '../services/Demandas.service'
+import type { DemandaDTO, DemandaStatus } from '../types/Demandas.types'
 
 const LIMITE_DESTAQUES = 3
 
