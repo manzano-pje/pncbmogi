@@ -1,0 +1,374 @@
+/* ======================================================
+   Módulo: Home / Components | Metodologia: BEM
+   Descrição: Estilos institucionais da seção "Mogi em Foco –
+   Problemas e Soluções", cards de demandas e modal completo
+   utilizando os design tokens globais de tokens.css.
+====================================================== */
+
+.demandas {
+  background-color: var(--color-surface-soft);
+  color: var(--color-navy-950);
+  margin-top: var(--space-6);
+}
+
+/* ======================================================
+   CABEÇALHO DA SEÇÃO
+   Tipografia institucional centralizada com eyebrow dourado.
+====================================================== */
+.demandas__header {
+  text-align: center;
+  max-width: 850px;
+  margin-inline: auto;
+  margin-bottom: var(--space5);
+}
+
+.demandas__eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-500);
+  margin-bottom: var(--space-3);
+}
+
+.demandas__title {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 3vw, 2.5rem);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy-950);
+  line-height: 1.2;
+  margin-bottom: var(--space-3);
+}
+
+.demandas__subtitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--color-navy-950);
+  line-height: 1.6;
+}
+
+/* ======================================================
+   LEGENDA / ESTEIRA DE STATUS
+   Régua horizontal com cores suaves para as 4 etapas.
+====================================================== */
+.demandas__timeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-8);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-6);
+  background-color: var(--color-gold-soft);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+
+.demandas__stage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.demandas__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.demandas__dot--identificado {
+  background-color: #dc2626;
+}
+
+.demandas__dot--em-estudo {
+  background-color: #eab308;
+}
+
+.demandas__dot--protocolado {
+  background-color: #ea580c;
+}
+
+.demandas__dot--resolvido {
+  background-color: #16a34a;
+}
+
+.demandas__stage-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold, 600);
+}
+
+.demandas__stage-label--identificado {
+  color: #b91c1c;
+}
+
+.demandas__stage-label--em-estudo {
+  color: #854d0e;
+}
+
+.demandas__stage-label--protocolado {
+  color: #c2410c;
+}
+
+.demandas__stage-label--resolvido {
+  color: #15803d;
+}
+
+.demandas__arrow {
+  color: var(--color-navy-800);
+  flex-shrink: 0;
+}
+
+/* ======================================================
+   GRADE DE CARDS
+   Desktop: 3 colunas | Tablet: 2 colunas | Mobile: 1 coluna.
+====================================================== */
+.demandas__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.demanda-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md, 12px);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.demanda-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-gold-500);
+}
+
+.demanda-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.demanda-card__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy-950);
+  line-height: 1.35;
+}
+
+.demanda-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.demanda-card__badge--identificado {
+  background-color: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+}
+
+.demanda-card__badge--em-estudo {
+  background-color: rgba(234, 179, 8, 0.18);
+  color: #854d0e;
+}
+
+.demanda-card__badge--protocolado {
+  background-color: rgba(234, 88, 12, 0.14);
+  color: #c2410c;
+}
+
+.demanda-card__badge--resolvido {
+  background-color: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.demanda-card__badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.demanda-card__badge-dot--identificado {
+  background-color: #dc2626;
+}
+
+.demanda-card__badge-dot--em-estudo {
+  background-color: #eab308;
+}
+
+.demanda-card__badge-dot--protocolado {
+  background-color: #ea580c;
+}
+
+.demanda-card__badge-dot--resolvido {
+  background-color: #16a34a;
+}
+
+.demanda-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: rgba(11, 31, 58, 0.68);
+}
+
+.demanda-card__category {
+  font-weight: var(--weight-semibold, 600);
+  color: var(--color-navy-950);
+}
+
+.demanda-card__location {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.demanda-card__description {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: rgba(11, 31, 58, 0.8);
+}
+
+/* ======================================================
+   RODAPÉ DA SEÇÃO
+====================================================== */
+.demandas__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+.demandas__note {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: rgba(11, 31, 58, 0.6);
+  text-align: center;
+}
+
+/* ======================================================
+   MODAL DE TODAS AS DEMANDAS
+   Sem clique no backdrop para fechar: apenas botão Fechar ou ESC.
+====================================================== */
+.demandas-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 2000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  backdrop-filter: brightness(0.5);
+  margin-inline: auto;
+}
+
+.demandas-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1040px;
+  max-height: 88vh;
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-gold-500);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.demandas-modal__header {
+  padding: var(--space-6) var(--space-8) var(--space-5);
+  text-align: center;
+}
+
+.demandas-modal__eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-500);
+  margin-bottom: var(--space-1);
+}
+
+.demandas-modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.5vw, 1.625rem);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy-950);
+}
+
+.demandas-modal__body {
+  padding: 0 var(--space-8);
+  overflow-y: auto;
+  background-color: var(--color-surface-soft);
+}
+
+.demandas-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.demandas-modal__footer {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-5) var(--space-8);
+}
+
+/* ======================================================
+   RESPONSIVIDADE
+====================================================== */
+@media (max-width: 1024px) {
+  .demandas__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .demandas-modal__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .demandas-modal__header,
+  .demandas-modal__body,
+  .demandas-modal__footer {
+    padding-inline: var(--space-5);
+  }
+}
+
+@media (max-width: 640px) {
+  .demandas__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .demandas__arrow {
+    display: none;
+  }
+}

@@ -1,0 +1,141 @@
+/* ======================================================
+   Módulo: Home / Components | Metodologia: BEM
+   Descrição: Estilos da seção Hero utilizando os design tokens
+   oficiais definidos em tokens.css.
+====================================================== */
+
+.hero {
+  position: relative;
+  display: grid;
+  /* Proporção ajustável (ex.: 45% 55%, 50% 50%, 60% 40%) */
+  grid-template-columns: 45% 55%;
+  align-items: stretch;
+  width: 100%;
+  min-height: clamp(500px, 72vh, 680px);
+  background-color: var(--color-navy-950);
+  /* Fio separador de seção na base da Hero */
+  border-bottom: 1px solid var(--color-gold-500);
+  overflow: hidden;
+}
+
+/* ======================================================
+   CONTEÚDO (LADO ESQUERDO)
+   Container controla o respiro lateral; wrapper centraliza verticalmente.
+====================================================== */
+.hero__content-wrapper {
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-8, 4rem);
+  z-index: 2;
+}
+
+.hero__content {
+  max-width: 560px;
+}
+
+.hero__title {
+  margin-bottom: var(--space-5);
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4vw, 3.35rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+}
+
+.hero__subtitle {
+  margin-bottom: var(--space-6);
+  max-width: 52ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular, 400);
+  line-height: 1.6;
+  color: var(--color-text-on-dark-muted);
+}
+
+/* ======================================================
+   AÇÕES (CTA)
+   O visual do botão é herdado integralmente do BaseButton global.
+====================================================== */
+.hero__actions {
+  display: flex;
+  align-items: center;
+}
+
+/* ======================================================
+   IMAGEM (LADO DIREITO)
+   Sem margens, encostada na borda direita e priorizando o foco
+   no lado direito do mosaico (object-position: right center).
+====================================================== */
+.hero__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* Degradê lateral para fundir a imagem ao fundo escuro sem corte seco */
+.hero__media-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    var(--color-navy-950) 0%,
+    rgba(6, 21, 41, 0.55) 18%,
+    rgba(6, 21, 41, 0) 46%
+  );
+}
+
+/* ======================================================
+   RESPONSIVIDADE
+   Empilha conteúdo e imagem abaixo de 900px (mesmo breakpoint do Header).
+====================================================== */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero__content-wrapper {
+    padding-block: var(--space-6) var(--space-5);
+  }
+
+  .hero__content {
+    max-width: 100%;
+  }
+
+  .hero__media {
+    min-height: 320px;
+    max-height: 420px;
+  }
+
+  .hero__media-fade {
+    background: linear-gradient(
+      to bottom,
+      var(--color-navy-950) 0%,
+      rgba(6, 21, 41, 0.45) 20%,
+      rgba(6, 21, 41, 0) 55%
+    );
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__cta {
+    width: 100%;
+  }
+
+  .hero__media {
+    min-height: 260px;
+  }
+}
